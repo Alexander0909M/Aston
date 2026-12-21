@@ -1,5 +1,6 @@
 package Lesson_2_9.pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -28,6 +29,7 @@ public class SearchModal {
         );
     }
 
+    @Step("Ввести поисковый запрос: {text}")
     public void enterSearchText(String text) {
         WebElement input = wait.until(
                 ExpectedConditions.visibilityOfElementLocated(
@@ -39,6 +41,7 @@ public class SearchModal {
         input.sendKeys(text);
     }
 
+    @Step("Получить результат поиска")
     public String getSearchResult() {
         return wait.until(
                 ExpectedConditions.visibilityOfElementLocated(

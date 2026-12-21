@@ -5,9 +5,16 @@ import Lesson_2_9.pages.ServicesBlock;
 import Lesson_2_9.pages.EsimPage;
 import Lesson_2_9.pages.SearchModal;
 
+import io.qameta.allure.*;
 import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.extension.AfterTestExecutionCallback;
+import org.junit.jupiter.api.extension.RegisterExtension;
+
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebDriverException;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.OutputType;
 import org.openqa.selenium.chrome.ChromeDriver;
 
 import java.net.URI;
@@ -15,11 +22,26 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@Epic("Сайт МТС")
+@Feature("Блок Самое нужное")
+@Owner("Alexander Molchanov")
 public class MtsMainPageTest {
 
     private WebDriver driver;
     private MtsMainPage mainPage;
     private ServicesBlock servicesBlock;
+
+    @RegisterExtension
+    final AfterTestExecutionCallback screenshotOnFailure = context -> {
+        if (context.getExecutionException().isPresent()
+                && driver instanceof TakesScreenshot) {
+            try {
+                saveScreenshot();
+            } catch (WebDriverException ignored) {
+                // Не заменяем исходную ошибку теста.
+            }
+        }
+    };
 
     @BeforeEach
     void setUp() {
@@ -36,6 +58,9 @@ public class MtsMainPageTest {
     }
 
     @Test
+    @Story("Заголовок блока")
+    @Severity(SeverityLevel.NORMAL)
+    @Description("Проверка заголовка блока Самое нужное")
     @DisplayName("Проверка заголовка блока Самое нужное")
     void testSectionTitle() {
         assertEquals(
@@ -45,6 +70,9 @@ public class MtsMainPageTest {
     }
 
     @Test
+    @Story("Иконки услуг")
+    @Severity(SeverityLevel.NORMAL)
+    @Description("Проверка наличия всех шести услуг и их иконок")
     @DisplayName("Проверка отображения иконок всех услуг")
     void testServiceIcons() {
         List<String> expectedServices = List.of(
@@ -77,6 +105,9 @@ public class MtsMainPageTest {
     }
 
     @Test
+    @Story("Переход на eSIM")
+    @Severity(SeverityLevel.CRITICAL)
+    @Description("Проверка перехода на страницу eSIM")
     @DisplayName("Проверка перехода на страницу eSIM")
     void testEsimNavigation() {
         EsimPage esimPage = servicesBlock.openEsimPage();
@@ -90,6 +121,9 @@ public class MtsMainPageTest {
     }
 
     @Test
+    @Story("Поиск услуг")
+    @Severity(SeverityLevel.CRITICAL)
+    @Description("Поиск услуги по запросу Безлимиты")
     @DisplayName("Поиск услуги Безлимит на такси за границей")
     void testSearchService() {
         SearchModal searchModal = mainPage.openSearch();
@@ -100,6 +134,16 @@ public class MtsMainPageTest {
                 "Безлимит на такси за границей",
                 searchModal.getSearchResult()
         );
+    }
+
+    @Attachment(
+            value = "Скриншот при падении теста",
+            type = "image/png",
+            fileExtension = ".png"
+    )
+    private byte[] saveScreenshot() {
+        return ((TakesScreenshot) driver)
+                .getScreenshotAs(OutputType.BYTES);
     }
 
     @AfterEach
