@@ -1,5 +1,6 @@
 package Lesson_2_9.pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -44,6 +45,7 @@ public class ServicesBlock {
         );
     }
 
+    @Step("Получить заголовок блока услуг")
     public String getTitle() {
         return wait.until(
                 ExpectedConditions.visibilityOfElementLocated(
@@ -69,12 +71,14 @@ public class ServicesBlock {
                 .trim();
     }
 
+    @Step("Получить список всех услуг")
     public List<String> getServiceNames() {
         return getCards().stream()
                 .map(this::getCardName)
                 .collect(Collectors.toList());
     }
 
+    @Step("Проверить отображение иконки услуги: {serviceName}")
     public boolean isIconDisplayed(String serviceName) {
         WebElement card = getCards().stream()
                 .filter(element ->
@@ -99,6 +103,7 @@ public class ServicesBlock {
         )));
     }
 
+    @Step("Перейти на страницу eSIM")
     public EsimPage openEsimPage() {
         Set<String> oldWindows = driver.getWindowHandles();
 

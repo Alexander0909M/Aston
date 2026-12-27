@@ -1,5 +1,6 @@
 package Lesson_2_9.pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.TimeoutException;
@@ -32,6 +33,7 @@ public class MtsMainPage {
         );
     }
 
+    @Step("Открыть главную страницу МТС")
     public void open() {
         driver.get("https://moskva.mts.ru/personal");
 
@@ -50,10 +52,12 @@ public class MtsMainPage {
         }
     }
 
+    @Step("Получить блок Самое нужное")
     public ServicesBlock getServicesBlock() {
         return new ServicesBlock(driver);
     }
 
+    @Step("Открыть окно поиска")
     public SearchModal openSearch() {
         wait.until(ExpectedConditions
                 .elementToBeClickable(searchButton)).click();
